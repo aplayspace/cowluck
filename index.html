@@ -1,0 +1,330 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Cowluck | Media &amp; Consultation Services</title>
+  <meta name="description" content="Cowluck provides media production services including writing, journalism, presenting, and production work, alongside technological and scientific consultation." />
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    :root {
+      --black: #0d0d0d;
+      --white: #f7f7f5;
+      --accent: #c8a45a;
+      --muted: #6b6b6b;
+      --border: #e0ddd6;
+    }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      font-family: 'Georgia', serif;
+      background: var(--white);
+      color: var(--black);
+      line-height: 1.7;
+    }
+
+    /* NAV */
+    nav {
+      position: fixed;
+      top: 0; left: 0; right: 0;
+      padding: 1.25rem 2rem;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      background: var(--white);
+      border-bottom: 1px solid var(--border);
+      z-index: 100;
+    }
+
+    .logo {
+      font-size: 1.4rem;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--black);
+      text-decoration: none;
+    }
+
+    .logo span { color: var(--accent); }
+
+    nav a {
+      font-family: 'Arial', sans-serif;
+      font-size: 0.8rem;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: var(--muted);
+      text-decoration: none;
+    }
+
+    nav a:hover { color: var(--black); }
+
+    /* HERO */
+    .hero {
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      padding: 8rem 2rem 4rem;
+      max-width: 860px;
+      margin: 0 auto;
+    }
+
+    .hero-tag {
+      font-family: 'Arial', sans-serif;
+      font-size: 0.75rem;
+      letter-spacing: 0.15em;
+      text-transform: uppercase;
+      color: var(--accent);
+      margin-bottom: 1.5rem;
+    }
+
+    .hero h1 {
+      font-size: clamp(2.4rem, 5vw, 4rem);
+      font-weight: 400;
+      line-height: 1.2;
+      margin-bottom: 1.5rem;
+    }
+
+    .hero p {
+      font-size: 1.15rem;
+      color: var(--muted);
+      max-width: 580px;
+      margin-bottom: 2.5rem;
+    }
+
+    .cta {
+      display: inline-block;
+      font-family: 'Arial', sans-serif;
+      font-size: 0.8rem;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: var(--black);
+      border: 1px solid var(--black);
+      padding: 0.75rem 1.75rem;
+      text-decoration: none;
+      transition: background 0.2s, color 0.2s;
+    }
+
+    .cta:hover { background: var(--black); color: var(--white); }
+
+    /* DIVIDER */
+    hr {
+      border: none;
+      border-top: 1px solid var(--border);
+      max-width: 860px;
+      margin: 0 auto;
+    }
+
+    /* SERVICES */
+    .services {
+      max-width: 860px;
+      margin: 0 auto;
+      padding: 5rem 2rem;
+    }
+
+    .section-label {
+      font-family: 'Arial', sans-serif;
+      font-size: 0.75rem;
+      letter-spacing: 0.15em;
+      text-transform: uppercase;
+      color: var(--accent);
+      margin-bottom: 2.5rem;
+    }
+
+    .services-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 3rem 4rem;
+    }
+
+    .service h3 {
+      font-size: 1.15rem;
+      font-weight: 600;
+      margin-bottom: 0.75rem;
+    }
+
+    .service p {
+      font-size: 0.95rem;
+      color: var(--muted);
+    }
+
+    /* ABOUT */
+    .about {
+      background: var(--black);
+      color: var(--white);
+      padding: 5rem 2rem;
+    }
+
+    .about-inner {
+      max-width: 860px;
+      margin: 0 auto;
+      display: grid;
+      grid-template-columns: 1fr 2fr;
+      gap: 3rem;
+      align-items: start;
+    }
+
+    .about h2 {
+      font-size: 1.8rem;
+      font-weight: 400;
+      line-height: 1.3;
+    }
+
+    .about p {
+      font-size: 0.95rem;
+      color: #aaa;
+      margin-bottom: 1rem;
+    }
+
+    .nace {
+      display: inline-block;
+      font-family: 'Arial', sans-serif;
+      font-size: 0.72rem;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: var(--accent);
+      border: 1px solid var(--accent);
+      padding: 0.3rem 0.8rem;
+      margin-top: 0.5rem;
+    }
+
+    /* CONTACT */
+    .contact {
+      max-width: 860px;
+      margin: 0 auto;
+      padding: 5rem 2rem;
+      text-align: center;
+    }
+
+    .contact h2 {
+      font-size: 2rem;
+      font-weight: 400;
+      margin-bottom: 1rem;
+    }
+
+    .contact p {
+      color: var(--muted);
+      margin-bottom: 2rem;
+    }
+
+    .contact a.cta { margin: 0 auto; }
+
+    /* FOOTER */
+    footer {
+      border-top: 1px solid var(--border);
+      padding: 2rem;
+      text-align: center;
+      font-family: 'Arial', sans-serif;
+      font-size: 0.75rem;
+      color: var(--muted);
+      letter-spacing: 0.05em;
+    }
+
+    /* RESPONSIVE */
+    @media (max-width: 640px) {
+      .services-grid { grid-template-columns: 1fr; gap: 2rem; }
+      .about-inner { grid-template-columns: 1fr; gap: 1.5rem; }
+      nav a { display: none; }
+    }
+  </style>
+</head>
+<body>
+
+  <nav>
+    <a class="logo" href="#">Cow<span>luck</span></a>
+    <a href="#services">Services</a>
+  </nav>
+
+  <!-- HERO -->
+  <section class="hero">
+    <p class="hero-tag">Media &amp; Consultation</p>
+    <h1>Stories told.<br>Futures navigated.</h1>
+    <p>
+      Cowluck is an Irish media production and consultation company, offering
+      journalism, broadcast presenting, production, and specialist technological
+      and scientific advisory services.
+    </p>
+    <a class="cta" href="#services">View Services</a>
+  </section>
+
+  <hr />
+
+  <!-- SERVICES -->
+  <section class="services" id="services">
+    <p class="section-label">What we do</p>
+    <div class="services-grid">
+
+      <div class="service">
+        <h3>Writing &amp; Journalism</h3>
+        <p>
+          Editorial writing, investigative journalism, feature articles, and
+          content across print, digital, and broadcast formats.
+        </p>
+      </div>
+
+      <div class="service">
+        <h3>Broadcast Presenting</h3>
+        <p>
+          On-camera and on-air presenting for broadcasters including RTE and
+          other Irish and international media outlets.
+        </p>
+      </div>
+
+      <div class="service">
+        <h3>Production</h3>
+        <p>
+          End-to-end media production support — from concept development and
+          scripting through to delivery and post-production.
+        </p>
+      </div>
+
+      <div class="service">
+        <h3>Technology &amp; Science Consultation</h3>
+        <p>
+          Specialist advisory services in technology and science, providing
+          clear expert guidance for organisations and media projects.
+        </p>
+      </div>
+
+    </div>
+  </section>
+
+  <hr />
+
+  <!-- ABOUT -->
+  <section class="about">
+    <div class="about-inner">
+      <div>
+        <h2>About<br>Cowluck</h2>
+        <span class="nace">NACE 7490</span>
+      </div>
+      <div>
+        <p>
+          Cowluck is a registered Irish company operating under NACE code 7490
+          — Other professional, scientific, and technical activities.
+        </p>
+        <p>
+          We combine deep media experience with technical and scientific
+          expertise, working across journalism, broadcast, production, and
+          consultation to deliver high-quality output for clients in Ireland
+          and beyond.
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <!-- CONTACT -->
+  <section class="contact" id="contact">
+    <h2>Get in touch</h2>
+    <p>Interested in working together? We'd love to hear from you.</p>
+    <a class="cta" href="mailto:hello@cowluck.ie">hello@cowluck.ie</a>
+  </section>
+
+  <footer>
+    &copy; <script>document.write(new Date().getFullYear())</script> Cowluck. All rights reserved. &nbsp;|&nbsp; cowluck.ie
+  </footer>
+
+</body>
+</html>
